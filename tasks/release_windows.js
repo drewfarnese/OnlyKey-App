@@ -86,6 +86,7 @@ var createInstaller = function () {
             icon: readyAppDir.path('icon.ico'),
             setupIcon: projectDir.path('resources/windows/setup-icon.ico'),
             banner: projectDir.path('resources/windows/setup-banner.bmp'),
+            prepareScript: projectDir.path('resources/windows/prepare-install.ps1'),
         });
         tmpDir.write('installer.nsi', installScript);
 

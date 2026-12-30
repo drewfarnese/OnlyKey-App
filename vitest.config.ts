@@ -61,8 +61,18 @@ export default defineConfig({
           coverage,
         },
       },
-      // The upstream 'desktop' project exercised the NW.js shell (tests/desktop);
-      // the Electron shell (electron/) has no automated suite yet.
+      {
+        // Windows installer script; the tests skip themselves on other systems.
+        // The Electron shell (electron/) has no automated suite yet.
+        test: {
+          name: 'desktop',
+          environment: 'node',
+          include: ['tests/desktop/**/*.test.mjs'],
+          testTimeout: 60_000,
+          hookTimeout: 60_000,
+          fileParallelism: false,
+        },
+      },
     ],
   },
 });
